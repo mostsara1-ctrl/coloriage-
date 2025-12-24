@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Méthode Distinctive Pro</title>
+    
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3706/3706223.png">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3706/3706223.png">
+    <link rel="manifest" href="manifest.json">
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cairo&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+<div class="app-wrapper">
+    <header class="no-print">
+        <div class="header-top">
+            <h1 class="logo-text">Méthode Distinctive</h1>
+            <button id="themeToggle" onclick="toggleTheme()">🌙 الوضع الليلي</button>
+        </div>
+        <div class="badge">النسخة الاحترافية الشاملة</div>
+    </header>
+
+    <main class="container no-print">
+        <section class="ocr-section">
+            <h3>🖼️ استخراج النص من صورة</h3>
+            <div class="upload-row">
+                <input type="file" id="imageInput" accept="image/*">
+                <button class="btn-ocr" onclick="processImage()">تحليل الصورة 🔍</button>
+            </div>
+            <div id="ocrStatus" class="status-box" style="display:none">جاري المعالجة: <span id="progress">0%</span></div>
+        </section>
+
+        <textarea id="inputText" placeholder="اكتب النص هنا أو ارفع صورة..."></textarea>
+        
+        <section class="settings-panel">
+            <div class="colors-grid">
+                <div class="c-box"><label>الفتحة ◌َ</label><input type="color" id="fatha" value="#e74c3c"></div>
+                <div class="c-box"><label>الضمة ◌ُ</label><input type="color" id="damma" value="#3498db"></div>
+                <div class="c-box"><label>الكسرة ◌ِ</label><input type="color" id="kasra" value="#f1c40f"></div>
+                <div class="c-box"><label>السكون ◌ْ</label><input type="color" id="sukun" value="#95a5a6"></div>
+                <div class="c-box"><label>تنوين فتح</label><input type="color" id="tanwinF" value="#e67e22"></div>
+                <div class="c-box"><label>تنوين ضم</label><input type="color" id="tanwinD" value="#2ecc71"></div>
+                <div class="c-box"><label>تنوين كسر</label><input type="color" id="tanwinK" value="#1abc9c"></div>
+                <div class="c-box"><label>المدود</label><input type="color" id="mad" value="#9b59b6"></div>
+                <div class="c-box"><label>النص</label><input type="color" id="charColor" value="#000000"></div>
+            </div>
+            <div class="settings-row" style="margin-top:15px;">
+                <div class="item"><label>الخط</label><select id="fontFamily" onchange="updateStyles()"><option value="'Amiri', serif">الأميري</option><option value="'Cairo', sans-serif">كايرو</option></select></div>
+                <div class="item"><label>الحجم</label><input type="range" id="fontSizeRange" min="20" max="80" value="45" oninput="updateStyles()"></div>
+            </div>
+        </section>
+
+        <div class="main-btns">
+            <button class="btn-main" onclick="colorizeText()">تلوين ✨</button>
+            <button class="btn-word" onclick="copyToWord()">نسخ للوورد 📋</button>
+            <button class="btn-save" onclick="saveText()">حفظ 💾</button>
+            <button class="btn-print" onclick="window.print()">طباعة 🖨️</button>
+        </div>
+
+        <div id="result" class="output-area"></div>
+
+        <section class="archive">
+            <h3>📚 الأرشيف (الملفات المحفوظة)</h3>
+            <div id="savedList" class="saved-container"></div>
+        </section>
+    </main>
+    <div id="printArea" class="print-only"></div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // تفعيل الـ Service Worker لتثبيت التطبيق
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+    }
+</script>
+</body>
+</html>
